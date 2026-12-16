@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension is at least two, so the divisor is positive.",
+      "clause": "subcube-12",
+      "conclusion": "The inverse probability equals one plus the printed sum.",
+      "definitions": "The partition function is a sum over packings that avoid the set.",
+      "dependencies": "Uses finite sums over families of vertex sets.",
+      "hypotheses": "The vertex lies outside of the excluded set.",
+      "nonvacuity": "At activity zero only the empty packing has weight.",
+      "quantifiers": "All activities, excluded sets, vertices and orders are covered.",
+      "scope_and_credit": "The credit to Guo, Kuang and Wang matches the edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c1aaeecd07893761d11597652ae81da4c23c25cb5a132aa12c13825faad0527",
+  "repository": "lean4human/L4H-20261216-083419-7DC1-GKWSquareVacancyRecursion",
+  "reviewer_operation": "site-review-KkCjG6inn4JLWQqPcWf5re4A1rddoORBMpKmHqNlb8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The lemma gives an exact recursion for the probability that a vertex is uncovered. The target states it for every dimension from two on, every activity in the printed range, every set of excluded vertices, every further vertex and every order of the other corners of the squares.",
+  "source_digest": "0601d98790cdea1ae63e6df54f35e43cebf1f59ea1eecf73abd6ffbd0db639d6",
+  "target_id": "proposition"
+}
