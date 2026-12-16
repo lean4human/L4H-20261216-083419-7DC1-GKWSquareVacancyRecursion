@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 4.1 . For every square F containing v , order F\\setminus\\{v\\} as w_{1},w_{2},w_{3} , and set W_{0}=\\varnothing , W_{1}=\\{w_{1}\\} , W_{2}=\\{w_{1},w_{2}\\} . Then P_{t,U}(v)^{-1}=1+\\frac{t}{D}\\sum_{\\begin{subarray}{c}F\\ni v\\\\ F\\cap U=\\varnothing\\end{subarray}}\\prod_{j=1}^{3}P_{t,U\\cup\\{v\\}\\cup W_{j-1}}(w_{j}). (4.1)",
+      "id": "subcube-12",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ t ∈ Set.Icc 0 gkwC,\n    ∀ U : Set (GKWPoint 2 d), ∀ v ∉ U,\n    ∀ w : Set (GKWPoint 2 d) → Fin 3 → GKWPoint 2 d,\n    (∀ F, gkwCube F 2 → v ∈ F → Set.range (w F) = F \\ {v}) →\n    (gkwVac t U v)⁻¹ = 1 + t / Nat.choose d 2 *\n      ∑ F : Set (GKWPoint 2 d), if gkwCube F 2 ∧ v ∈ F ∧ Disjoint F U then\n        ∏ j : Fin 3, gkwVac t (insert v U ∪ w F '' Set.Iio j) (w F j) else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-082633b12f51872860dd5a1b8314495957ffb7c4",
+  "reading": {
+    "en": {
+      "contribution": "Recursion for conditional vacancy in square packings.",
+      "credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+      "motivation": "The product exposes the other corners one at a time.",
+      "statement": "For $v\\notin U$, order the other vertices of each square $F$ through $v$ as $w_1,w_2,w_3$. Then $P_{t,U}(v)^{-1}=1+(t/D)\\sum_{F\\ni v,F\\cap U=\\varnothing}\\prod_{j=1}^3 P_{t,U\\cup\\{v\\}\\cup\\{w_i:i<j\\}}(w_j)$.",
+      "title": "Recursion for conditional vacancy in square packings"
+    },
+    "zh": {
+      "contribution": "正方形填充的条件空置递推。",
+      "credit": "Guo、Kuang 和 Wang 在原文中给出了证明。",
+      "motivation": "乘积逐个处理另外三个顶点。",
+      "statement": "对 $v\\notin U$，将经过该点的各正方形 $F$ 的其余顶点排列为 $w_1,w_2,w_3$。则 $P_{t,U}(v)^{-1}=1+(t/D)\\sum_{F\\ni v,F\\cap U=\\varnothing}\\prod_{j=1}^3 P_{t,U\\cup\\{v\\}\\cup\\{w_i:i<j\\}}(w_j)$。",
+      "title": "正方形填充的条件空置递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DC1-GKWSquareVacancyRecursion",
+  "review_scope": {
+    "boundary_cases": "The dimension starts at two, so the degree divisor is positive.",
+    "correspondence": {
+      "conclusion": "For $v\\notin U$, order the other vertices of each square $F$ through $v$ as $w_1,w_2,w_3$. Then $P_{t,U}(v)^{-1}=1+(t/D)\\sum_{F\\ni v,F\\cap U=\\varnothing}\\prod_{j=1}^3 P_{t,U\\cup\\{v\\}\\cup\\{w_i:i<j\\}}(w_j)$.",
+      "correspondence": "A three element index type with range the remaining three corners is bijective. Earlier corners are its initial segment.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$. For $d\\ge2$, put $D=\\binom d2$ and $0\\le t\\le c=(1-p)/p^4$. Sample disjoint square families $B$ proportionally to weight $(t/D)^{|B|}$. Write $I_U(t)$ for the total weight avoiding $U$ and $P_{t,U}(v)=I_{U\\cup\\{v\\}}(t)/I_U(t)$.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$. For $d\\ge2$, put $D=\\binom d2$ and $0\\le t\\le c=(1-p)/p^4$. Sample disjoint square families $B$ proportionally to weight $(t/D)^{|B|}$. Write $I_U(t)$ for the total weight avoiding $U$ and $P_{t,U}(v)=I_{U\\cup\\{v\\}}(t)/I_U(t)$.",
+      "reviewer": "site-review-KkCjG6inn4JLWQqPcWf5re4A1rddoORBMpKmHqNlb8c",
+      "scope": "p. 11, Lemma 4.1",
+      "source_statement": "Lemma 4.1 . For every square F containing v , order F\\setminus\\{v\\} as w_{1},w_{2},w_{3} , and set W_{0}=\\varnothing , W_{1}=\\{w_{1}\\} , W_{2}=\\{w_{1},w_{2}\\} . Then P_{t,U}(v)^{-1}=1+\\frac{t}{D}\\sum_{\\begin{subarray}{c}F\\ni v\\\\ F\\cap U=\\varnothing\\end{subarray}}\\prod_{j=1}^{3}P_{t,U\\cup\\{v\\}\\cup W_{j-1}}(w_{j}). (4.1)"
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$. For $d\\ge2$, put $D=\\binom d2$ and $0\\le t\\le c=(1-p)/p^4$. Sample disjoint square families $B$ proportionally to weight $(t/D)^{|B|}$. Write $I_U(t)$ for the total weight avoiding $U$ and $P_{t,U}(v)=I_{U\\cup\\{v\\}}(t)/I_U(t)$.",
+    "nonvacuity": "At zero activity only the empty packing has positive weight.",
+    "preparer": "site-publication-082633b12f51872860dd5a1b8314495957ffb7c4",
+    "reviewer": "site-review-KkCjG6inn4JLWQqPcWf5re4A1rddoORBMpKmHqNlb8c",
+    "source_sha256": "0601d98790cdea1ae63e6df54f35e43cebf1f59ea1eecf73abd6ffbd0db639d6",
+    "target_digest": "ac79fac7422c880b1e5d2554cc469317c83d8490c70d3f13f180f66a96d1ef35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 11, Lemma 4.1",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+    "revision": "082633b12f51872860dd5a1b8314495957ffb7c4",
+    "sha256": "0601d98790cdea1ae63e6df54f35e43cebf1f59ea1eecf73abd6ffbd0db639d6"
+  },
+  "source_digest": "0601d98790cdea1ae63e6df54f35e43cebf1f59ea1eecf73abd6ffbd0db639d6",
+  "sources": {
+    "README.md": {
+      "sha256": "0601d98790cdea1ae63e6df54f35e43cebf1f59ea1eecf73abd6ffbd0db639d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\nnoncomputable def gkwP : ℝ := Real.sqrt 3 - 1\nnoncomputable def gkwAlpha : ℝ := (1 - gkwP) / 2\nnoncomputable def gkwGamma : ℝ := -Real.log gkwP - gkwAlpha\nnoncomputable def gkwCount {q d : ℕ} (P : Set (Set (GKWPoint q d))) (r : ℕ) :=\n  {B ∈ P | gkwCube B r}.ncard\n\nnoncomputable def gkwCovered {q d : ℕ} (P : Set (Set (GKWPoint q d))) (I : Set ℕ) :=\n  {v | ∃ B ∈ P, v ∈ B ∧ ∃ r ∈ I, gkwCube B r}.ncard\n\nnoncomputable def gkwProb {q d : ℕ} (D : Set ℕ)\n    (E : Set (Set (GKWPoint q d)) → Prop) : ℝ :=\n  ({P ∈ gkwPartitions q d D Set.univ | E P}.ncard : ℝ) / gkwF q d D\n\ndef gkwSide {d : ℕ} (v : GKWPoint 2 d) : ℕ :=\n  (∑ i, (v i).val) % 2\n\ndef gkwBalanced {d : ℕ} (A : Set (GKWPoint 2 d)) (b : ℕ) : Prop :=\n  ∀ j : ℕ, j < 2 → {v ∈ A | gkwSide v = j}.ncard = b\n\nnoncomputable def gkwPsi (q x : ℝ) : ℝ :=\n  Real.log (1 + q/2)/2 - x - (1-2*x)/2 * Real.log (1-2*x) - x * Real.log q\nnoncomputable def gkwC : ℝ := (1-gkwP) / gkwP^4\nnoncomputable def gkwRho (d : ℕ) : ℝ := (Real.log d / d)^(1/3:ℝ)\n\ndef gkwPack {d : ℕ} (U : Set (GKWPoint 2 d)) (B : Set (Set (GKWPoint 2 d))) :=\n  B.Pairwise Disjoint ∧ ∀ F ∈ B, gkwCube F 2 ∧ Disjoint F U\n\nnoncomputable def gkwI {d : ℕ} (U : Set (GKWPoint 2 d)) (t : ℝ) :=\n  ∑ B : Set (Set (GKWPoint 2 d)), if gkwPack U B then\n    (t / Nat.choose d 2) ^ B.ncard else (0:ℝ)\n\nnoncomputable def gkwVac {d : ℕ} (t : ℝ) (U : Set (GKWPoint 2 d)) (v : GKWPoint 2 d) :=\n  gkwI (insert v U) t / gkwI U t\n\nnoncomputable def gkwDeg {d : ℕ} (A : Set (GKWPoint 2 d)) (v : GKWPoint 2 d) :=\n  {w ∈ A | {i | w i ≠ v i}.ncard = 1}.ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∀ t ∈ Set.Icc 0 gkwC,\n    ∀ U : Set (GKWPoint 2 d), ∀ v ∉ U,\n    ∀ w : Set (GKWPoint 2 d) → Fin 3 → GKWPoint 2 d,\n    (∀ F, gkwCube F 2 → v ∈ F → Set.range (w F) = F \\ {v}) →\n    (gkwVac t U v)⁻¹ = 1 + t / Nat.choose d 2 *\n      ∑ F : Set (GKWPoint 2 d), if gkwCube F 2 ∧ v ∈ F ∧ Disjoint F U then\n        ∏ j : Fin 3, gkwVac t (insert v U ∪ w F '' Set.Iio j) (w F j) else 0\n",
+    "state": "preparing",
+    "target_digest": "ac79fac7422c880b1e5d2554cc469317c83d8490c70d3f13f180f66a96d1ef35"
+  },
+  "target_id": "proposition"
+}
